@@ -1,0 +1,331 @@
+/* Figtree — SIL OFL 1.1, https://github.com/erikdkennedy/figtree (copied from Mindoo Vega) */
+@font-face {
+  font-family: Figtree;
+  src: url("./fonts/figtree/Figtree-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Figtree;
+  src: url("./fonts/figtree/Figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Design tokens. Flat: radii 0–4px, no shadows, Mindoo blue as the accent. Every
+ * colour pair keeps at least 4.5:1 contrast in its theme.
+ */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #f4f6f8;
+  --bg-muted: #eef1f4;
+  --border: #dfe4ee;
+  --border-strong: #c7cfdc;
+  --text: #162238;
+  --muted: #5b6b85;
+  --accent: #1f3a8a;
+  --accent-soft: rgba(31, 58, 138, 0.1);
+  --on-accent: #ffffff;
+  --chrome-title: #1f3a8a;
+  /* Status colours (always paired with a text label, never alone). */
+  --ok: #17663a;
+  --ok-soft: #e3f4ea;
+  --warn: #8a4b00;
+  --warn-soft: #fdf0dc;
+  --danger: #a3241c;
+  --danger-soft: #fbe6e4;
+  --info: #1f3a8a;
+  --info-soft: #e6ecfb;
+  --radius: 3px;
+  --font-ui: Figtree, Inter, ui-sans-serif, system-ui, sans-serif;
+  --p-font-family: var(--font-ui);
+  font-family: var(--font-ui);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --bg-soft: #121a30;
+  --bg-muted: #18223d;
+  --border: #25304d;
+  --border-strong: #34426a;
+  --text: #eef2ff;
+  --muted: #a7b4cf;
+  --accent: #98adff;
+  --accent-soft: rgba(152, 173, 255, 0.14);
+  --on-accent: #0b1020;
+  --chrome-title: var(--text);
+  --ok: #7ad69f;
+  --ok-soft: rgba(122, 214, 159, 0.14);
+  --warn: #f3bf6b;
+  --warn-soft: rgba(243, 191, 107, 0.14);
+  --danger: #ff9b92;
+  --danger-soft: rgba(255, 155, 146, 0.14);
+  --info: #98adff;
+  --info-soft: rgba(152, 173, 255, 0.14);
+  }
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Touch screens have no hover: a tap would leave a button's tooltip standing until the
+ * next tap elsewhere. The buttons keep their aria-label.
+ */
+@media (hover: none) {
+  .p-tooltip {
+    display: none !important;
+  }
+}
+
+/*
+ * Controls are not text: a long press on a phone must not select a button's label or
+ * open the callout. Fields, editors and content stay selectable.
+ */
+button,
+[role="button"],
+[role="tab"],
+[role="tablist"],
+[role="menu"],
+[role="menubar"],
+[role="menuitem"],
+[role="treeitem"],
+[role="toolbar"],
+.p-button,
+.p-tab,
+.p-tablist,
+.p-menu,
+.p-menubar,
+.p-contextmenu,
+.p-select-option,
+.p-autocomplete-option {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/*
+ * Chart colours. One hue per source group, in stack order (bottom to top). The order is
+ * part of the colour-vision safety: every pair of neighbouring bands was checked for
+ * separation under protanopia, deuteranopia and tritanopia, in both themes, against the
+ * app's surfaces. Legends and the table view always name each source as well.
+ */
+:root {
+  --src-coal: #a65a28;
+  --src-hydro: #1baf7a;
+  --src-gas: #eb6834;
+  --src-nuclear: #6250d6;
+  --src-other: #e87ba4;
+  --src-biomass: #008300;
+  --src-wind: #2a78d6;
+  --src-solar: #eda100;
+  --chart-grid: #e8eaee;
+  --chart-axis: #5b6b85;
+  --chart-load: #162238;
+  --chart-price: #1f3a8a;
+  --chart-price-negative: #a3241c;
+}
+
+:root[data-theme="dark"] {
+  --src-coal: #b8693a;
+  --src-hydro: #199e70;
+  --src-gas: #d95926;
+  --src-nuclear: #9085e9;
+  --src-other: #d55181;
+  --src-biomass: #0ca30c;
+  --src-wind: #3987e5;
+  --src-solar: #c98500;
+  --chart-grid: #25304d;
+  --chart-axis: #a7b4cf;
+  --chart-load: #eef2ff;
+  --chart-price: #98adff;
+  --chart-price-negative: #ff9b92;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 1rem 1.1rem;
+  min-width: 0;
+}
+
+.card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--chrome-title);
+}
+
+.card__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.data-table-wrap {
+  max-height: 18rem;
+  overflow: auto;
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.3rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  text-align: left;
+}
+
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend__swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+  flex: none;
+}
+
+.legend__line {
+  width: 0.9rem;
+  height: 0;
+  border-top: 2px dashed var(--chart-load);
+  flex: none;
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  min-width: 11rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-tooltip__time {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.chart-tooltip__row {
+  display: grid;
+  grid-template-columns: 0.6rem 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chart-tooltip__row--total {
+  margin-top: 0.2rem;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+}

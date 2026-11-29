@@ -1,0 +1,235 @@
+{
+  "format": "mindoodb.haven.app",
+  "formatVersion": 1,
+  "appId": "mindoodb-app-energy",
+  "label": "Mindoo Energy",
+  "description": "Electricity mix, renewable shares and day-ahead prices for Germany and Europe, from Energy-Charts.",
+  "version": "1.0.0",
+  "runtime": "iframe",
+  "hosting": "hosted",
+  "networkAllowlist": [
+    "https://app-energy.mindoodb.com/api/*"
+  ],
+  "agentToolPrefix": "energy",
+  "agent": {
+    "summary": {
+      "en": "Electricity data from Energy-Charts (Fraunhofer ISE) for Germany and other European countries: agents read the generation mix by source, renewable share, consumption and day-ahead prices for any period since 2015 (up to 31 days per call), and show a country and period in the app.",
+      "de": "Stromdaten von Energy-Charts (Fraunhofer ISE) für Deutschland und weitere europäische Länder: Agenten lesen Strommix nach Quelle, Anteil der Erneuerbaren, Verbrauch und Börsenstrompreise für jeden Zeitraum seit 2015 (bis 31 Tage pro Aufruf) und zeigen Land und Zeitraum in der App.",
+      "es": "Datos eléctricos de Energy-Charts (Fraunhofer ISE) para Alemania y otros países europeos: los agentes leen el mix de generación por fuente, la cuota de renovables, el consumo y los precios del mercado diario de cualquier periodo desde 2015 (hasta 31 días por llamada) y muestran un país y un periodo en la app.",
+      "fr": "Données électriques d’Energy-Charts (Fraunhofer ISE) pour l’Allemagne et d’autres pays européens : les agents lisent le mix de production par source, la part des renouvelables, la consommation et les prix day-ahead pour toute période depuis 2015 (jusqu’à 31 jours par appel), et affichent un pays et une période dans l’app.",
+      "it": "Dati elettrici da Energy-Charts (Fraunhofer ISE) per la Germania e altri paesi europei: gli agenti leggono il mix di produzione per fonte, la quota di rinnovabili, il consumo e i prezzi day-ahead per qualsiasi periodo dal 2015 (fino a 31 giorni per chiamata) e mostrano un paese e un periodo nell’app.",
+      "nb": "Strømdata fra Energy-Charts (Fraunhofer ISE) for Tyskland og andre europeiske land: agenter leser produksjonsmiksen etter kilde, andel fornybar, forbruk og day-ahead-priser for enhver periode siden 2015 (opptil 31 dager per kall), og viser et land og en periode i appen.",
+      "nl": "Stroomgegevens van Energy-Charts (Fraunhofer ISE) voor Duitsland en andere Europese landen: agents lezen de opwekkingsmix per bron, het aandeel hernieuwbaar, het verbruik en de day-aheadprijzen voor elke periode sinds 2015 (tot 31 dagen per aanroep) en tonen een land en periode in de app.",
+      "pl": "Dane o energii elektrycznej z Energy-Charts (Fraunhofer ISE) dla Niemiec i innych krajów europejskich: agenci odczytują miks produkcji według źródła, udział OZE, zużycie i ceny day-ahead dla dowolnego okresu od 2015 roku (do 31 dni na wywołanie) i pokazują kraj oraz okres w aplikacji."
+    },
+    "capabilities": [
+      {
+        "id": "read",
+        "title": {
+          "en": "Read the electricity mix and prices for any period",
+          "de": "Strommix und Strompreise für jeden Zeitraum abrufen",
+          "es": "Consultar el mix eléctrico y los precios de cualquier periodo",
+          "fr": "Consulter le mix électrique et les prix pour toute période",
+          "it": "Leggere mix elettrico e prezzi per qualsiasi periodo",
+          "nb": "Hente strømmiks og priser for enhver periode",
+          "nl": "De stroommix en prijzen voor elke periode opvragen",
+          "pl": "Sprawdzać miks energetyczny i ceny dla dowolnego okresu"
+        },
+        "tools": [
+          "get_context",
+          "mix_get",
+          "price_get"
+        ]
+      },
+      {
+        "id": "show",
+        "title": {
+          "en": "Show a country and period in the app",
+          "de": "Land und Zeitraum in der App anzeigen",
+          "es": "Mostrar un país y un periodo en la app",
+          "fr": "Afficher un pays et une période dans l’app",
+          "it": "Mostrare un paese e un periodo nell’app",
+          "nb": "Vise et land og en periode i appen",
+          "nl": "Een land en periode in de app tonen",
+          "pl": "Pokazywać kraj i okres w aplikacji"
+        },
+        "tools": [
+          "view_show"
+        ]
+      }
+    ],
+    "examples": {
+      "en": [
+        "How much solar power was there in Germany yesterday?",
+        "What was the renewable share last week?",
+        "When is electricity cheapest tomorrow?",
+        "Compare wind power in Germany and Denmark in October",
+        "Show me last month's electricity mix"
+      ],
+      "de": [
+        "Wie viel Solarstrom gab es gestern in Deutschland?",
+        "Wie hoch war der Anteil der Erneuerbaren letzte Woche?",
+        "Wann ist Strom morgen am günstigsten?",
+        "Vergleiche den Windstrom in Deutschland und Dänemark im Oktober",
+        "Zeig mir den Strommix vom letzten Monat"
+      ],
+      "es": [
+        "¿Cuánta energía solar hubo ayer en Alemania?",
+        "¿Qué cuota tuvieron las renovables la semana pasada?",
+        "¿Cuándo será más barata la electricidad mañana?",
+        "Compara la energía eólica de Alemania y Dinamarca en octubre",
+        "Muéstrame el mix eléctrico del mes pasado"
+      ],
+      "fr": [
+        "Combien d’électricité solaire en Allemagne hier ?",
+        "Quelle était la part des renouvelables la semaine dernière ?",
+        "Quand l’électricité sera-t-elle la moins chère demain ?",
+        "Compare l’éolien en Allemagne et au Danemark en octobre",
+        "Montre-moi le mix électrique du mois dernier"
+      ],
+      "it": [
+        "Quanta energia solare c’è stata ieri in Germania?",
+        "Qual è stata la quota di rinnovabili la settimana scorsa?",
+        "Quando costerà meno l’elettricità domani?",
+        "Confronta l’eolico in Germania e Danimarca a ottobre",
+        "Mostrami il mix elettrico del mese scorso"
+      ],
+      "nb": [
+        "Hvor mye solkraft var det i Tyskland i går?",
+        "Hvor stor var andelen fornybar forrige uke?",
+        "Når er strømmen billigst i morgen?",
+        "Sammenlign vindkraft i Tyskland og Danmark i oktober",
+        "Vis meg strømmiksen for forrige måned"
+      ],
+      "nl": [
+        "Hoeveel zonnestroom was er gisteren in Duitsland?",
+        "Hoe groot was het aandeel hernieuwbaar vorige week?",
+        "Wanneer is stroom morgen het goedkoopst?",
+        "Vergelijk windstroom in Duitsland en Denemarken in oktober",
+        "Laat me de stroommix van vorige maand zien"
+      ],
+      "pl": [
+        "Ile było wczoraj energii słonecznej w Niemczech?",
+        "Jaki był udział OZE w zeszłym tygodniu?",
+        "Kiedy prąd będzie jutro najtańszy?",
+        "Porównaj energię wiatrową w Niemczech i Danii w październiku",
+        "Pokaż mi miks energetyczny z zeszłego miesiąca"
+      ]
+    },
+    "limits": {
+      "en": [
+        "At most 31 days per call; generation data from 2015, prices from 2019",
+        "Tomorrow has prices only (from about 1 pm), no generation data; there are no forecasts",
+        "Values are the published averages per 15 minutes (or hour); recent data can still be corrected"
+      ],
+      "de": [
+        "Höchstens 31 Tage pro Aufruf; Erzeugungsdaten ab 2015, Preise ab 2019",
+        "Für morgen gibt es nur Preise (ab etwa 13 Uhr), keine Erzeugungsdaten; Prognosen gibt es nicht",
+        "Die Werte sind veröffentlichte Mittelwerte je 15 Minuten (oder Stunde); aktuelle Daten können noch korrigiert werden"
+      ],
+      "es": [
+        "Como máximo 31 días por llamada; datos de generación desde 2015, precios desde 2019",
+        "Para mañana solo hay precios (desde las 13:00 aprox.), no datos de generación; no hay previsiones",
+        "Los valores son medias publicadas por 15 minutos (u hora); los datos recientes aún pueden corregirse"
+      ],
+      "fr": [
+        "31 jours au plus par appel ; production depuis 2015, prix depuis 2019",
+        "Pour demain, seulement les prix (à partir de 13 h environ), pas de production ; pas de prévisions",
+        "Les valeurs sont des moyennes publiées par 15 minutes (ou heure) ; les données récentes peuvent encore être corrigées"
+      ],
+      "it": [
+        "Al massimo 31 giorni per chiamata; dati di produzione dal 2015, prezzi dal 2019",
+        "Per domani ci sono solo i prezzi (dalle 13 circa), nessun dato di produzione; non ci sono previsioni",
+        "I valori sono medie pubblicate ogni 15 minuti (o ora); i dati recenti possono ancora essere corretti"
+      ],
+      "nb": [
+        "Høyst 31 dager per kall; produksjonsdata fra 2015, priser fra 2019",
+        "For i morgen finnes bare priser (fra rundt kl. 13), ingen produksjonsdata; det finnes ingen prognoser",
+        "Verdiene er publiserte gjennomsnitt per 15 minutter (eller time); ferske data kan fortsatt bli korrigert"
+      ],
+      "nl": [
+        "Hoogstens 31 dagen per aanroep; opwekkingsgegevens vanaf 2015, prijzen vanaf 2019",
+        "Voor morgen zijn er alleen prijzen (vanaf ongeveer 13 uur), geen opwekkingsgegevens; er zijn geen prognoses",
+        "De waarden zijn gepubliceerde gemiddelden per 15 minuten (of uur); recente gegevens kunnen nog worden gecorrigeerd"
+      ],
+      "pl": [
+        "Najwyżej 31 dni na wywołanie; dane o produkcji od 2015, ceny od 2019 roku",
+        "Na jutro są tylko ceny (od ok. 13:00), bez danych o produkcji; prognoz nie ma",
+        "Wartości to publikowane średnie na 15 minut (lub godzinę); świeże dane mogą być jeszcze korygowane"
+      ]
+    },
+    "guide": {
+      "en": "agent/agent.en.md"
+    }
+  },
+  "launchParameters": {
+    "country": "de",
+    "period": "today"
+  },
+  "publicUrl": "https://app-energy.mindoodb.com/",
+  "listing": {
+    "shareImage": "listing/share.png",
+    "summary": {
+      "en": "Electricity mix, renewable shares and day-ahead prices for Germany and Europe, from Energy-Charts.",
+      "de": "Strommix, Anteil der Erneuerbaren und Börsenstrompreise für Deutschland und Europa, von Energy-Charts.",
+      "es": "Mix eléctrico, cuota de renovables y precios del mercado diario para Alemania y Europa, de Energy-Charts.",
+      "fr": "Mix électrique, part des renouvelables et prix day-ahead pour l’Allemagne et l’Europe, d’après Energy-Charts.",
+      "it": "Mix elettrico, quota di rinnovabili e prezzi day-ahead per la Germania e l’Europa, da Energy-Charts.",
+      "nb": "Strømmiks, andel fornybar og day-ahead-priser for Tyskland og Europa, fra Energy-Charts.",
+      "nl": "Stroommix, aandeel hernieuwbaar en day-aheadprijzen voor Duitsland en Europa, van Energy-Charts.",
+      "pl": "Miks energetyczny, udział OZE i ceny day-ahead dla Niemiec i Europy, z Energy-Charts."
+    },
+    "description": {
+      "en": "Mindoo Energy shows where electricity comes from: how much solar, wind, coal, gas and other sources produced, how large the renewable share was and what electricity cost on the day-ahead market. The data comes from Energy-Charts by Fraunhofer ISE.\n\n• Generation by source over the day, a week or a month, in 15-minute steps\n\n• Renewable share, solar and wind energy, consumption and net exports at a glance\n\n• Day-ahead prices, including tomorrow's prices from about 1 pm\n\n• Germany and 19 other European countries plus the EU, back to 2015\n\n• AI agents can query the mix and prices through Haven, for example \"How much solar power was there yesterday?\"\n\n• Open source example app: github.com/klehmann/mindoodb-app-energy\n\nData: Energy-Charts.info (Fraunhofer ISE), CC BY 4.0. Prices: Bundesnetzagentur | SMARD.de, CC BY 4.0.",
+      "de": "Mindoo Energy zeigt, woher der Strom kommt: wie viel Solar, Wind, Kohle, Gas und andere Quellen erzeugt haben, wie hoch der Anteil der Erneuerbaren war und was Strom am Day-Ahead-Markt gekostet hat. Die Daten stammen von Energy-Charts des Fraunhofer ISE.\n\n• Erzeugung nach Quelle über einen Tag, eine Woche oder einen Monat, in 15-Minuten-Schritten\n\n• Anteil der Erneuerbaren, Solar- und Windstrom, Verbrauch und Nettoexport auf einen Blick\n\n• Börsenstrompreise, die Preise für morgen ab etwa 13 Uhr\n\n• Deutschland, 19 weitere europäische Länder und die EU, zurück bis 2015\n\n• KI-Agenten fragen Strommix und Preise über Haven ab, zum Beispiel „Wie viel Solarstrom gab es gestern?“\n\n• Open-Source-Beispiel-App: github.com/klehmann/mindoodb-app-energy\n\nDaten: Energy-Charts.info (Fraunhofer ISE), CC BY 4.0. Preise: Bundesnetzagentur | SMARD.de, CC BY 4.0.",
+      "es": "Mindoo Energy muestra de dónde viene la electricidad: cuánto produjeron la solar, la eólica, el carbón, el gas y otras fuentes, qué cuota tuvieron las renovables y cuánto costó la electricidad en el mercado diario. Los datos proceden de Energy-Charts del Fraunhofer ISE.\n\n• Generación por fuente a lo largo de un día, una semana o un mes, en pasos de 15 minutos\n\n• Cuota de renovables, energía solar y eólica, consumo y exportación neta de un vistazo\n\n• Precios del mercado diario, incluidos los de mañana a partir de las 13:00 aprox.\n\n• Alemania, otros 19 países europeos y la UE, desde 2015\n\n• Los agentes de IA consultan el mix y los precios a través de Haven, por ejemplo «¿Cuánta energía solar hubo ayer?»\n\n• App de ejemplo de código abierto: github.com/klehmann/mindoodb-app-energy\n\nDatos: Energy-Charts.info (Fraunhofer ISE), CC BY 4.0. Precios: Bundesnetzagentur | SMARD.de, CC BY 4.0.",
+      "fr": "Mindoo Energy montre d’où vient l’électricité : combien le solaire, l’éolien, le charbon, le gaz et les autres sources ont produit, quelle était la part des renouvelables et ce que l’électricité a coûté sur le marché day-ahead. Les données proviennent d’Energy-Charts du Fraunhofer ISE.\n\n• Production par source sur une journée, une semaine ou un mois, par pas de 15 minutes\n\n• Part des renouvelables, énergie solaire et éolienne, consommation et export net en un coup d’œil\n\n• Prix day-ahead, y compris ceux du lendemain à partir de 13 h environ\n\n• L’Allemagne, 19 autres pays européens et l’UE, depuis 2015\n\n• Les agents IA interrogent le mix et les prix via Haven, par exemple « Combien d’électricité solaire hier ? »\n\n• Application d’exemple open source : github.com/klehmann/mindoodb-app-energy\n\nDonnées : Energy-Charts.info (Fraunhofer ISE), CC BY 4.0. Prix : Bundesnetzagentur | SMARD.de, CC BY 4.0.",
+      "it": "Mindoo Energy mostra da dove viene l’elettricità: quanto hanno prodotto solare, eolico, carbone, gas e altre fonti, quanto è stata la quota di rinnovabili e quanto è costata l’elettricità sul mercato day-ahead. I dati provengono da Energy-Charts del Fraunhofer ISE.\n\n• Produzione per fonte nell’arco di un giorno, una settimana o un mese, a intervalli di 15 minuti\n\n• Quota di rinnovabili, energia solare ed eolica, consumo ed export netto a colpo d’occhio\n\n• Prezzi day-ahead, compresi quelli di domani dalle 13 circa\n\n• La Germania, altri 19 paesi europei e l’UE, dal 2015\n\n• Gli agenti IA interrogano mix e prezzi tramite Haven, per esempio «Quanta energia solare c’è stata ieri?»\n\n• App di esempio open source: github.com/klehmann/mindoodb-app-energy\n\nDati: Energy-Charts.info (Fraunhofer ISE), CC BY 4.0. Prezzi: Bundesnetzagentur | SMARD.de, CC BY 4.0.",
+      "nb": "Mindoo Energy viser hvor strømmen kommer fra: hvor mye sol, vind, kull, gass og andre kilder produserte, hvor stor andelen fornybar var og hva strømmen kostet i day-ahead-markedet. Dataene kommer fra Energy-Charts ved Fraunhofer ISE.\n\n• Produksjon etter kilde over en dag, en uke eller en måned, i 15-minuttersteg\n\n• Andel fornybar, sol- og vindkraft, forbruk og nettoeksport med ett blikk\n\n• Day-ahead-priser, også morgendagens priser fra rundt kl. 13\n\n• Tyskland, 19 andre europeiske land og EU, tilbake til 2015\n\n• KI-agenter henter strømmiks og priser via Haven, for eksempel «Hvor mye solkraft var det i går?»\n\n• Eksempelapp med åpen kildekode: github.com/klehmann/mindoodb-app-energy\n\nData: Energy-Charts.info (Fraunhofer ISE), CC BY 4.0. Priser: Bundesnetzagentur | SMARD.de, CC BY 4.0.",
+      "nl": "Mindoo Energy laat zien waar stroom vandaan komt: hoeveel zon, wind, kolen, gas en andere bronnen opwekten, hoe groot het aandeel hernieuwbaar was en wat stroom kostte op de day-aheadmarkt. De gegevens komen van Energy-Charts van het Fraunhofer ISE.\n\n• Opwekking per bron over een dag, een week of een maand, in stappen van 15 minuten\n\n• Aandeel hernieuwbaar, zonne- en windstroom, verbruik en netto-export in één oogopslag\n\n• Day-aheadprijzen, ook die van morgen vanaf ongeveer 13 uur\n\n• Duitsland, 19 andere Europese landen en de EU, terug tot 2015\n\n• AI-agents vragen mix en prijzen op via Haven, bijvoorbeeld 'Hoeveel zonnestroom was er gisteren?'\n\n• Opensource-voorbeeldapp: github.com/klehmann/mindoodb-app-energy\n\nGegevens: Energy-Charts.info (Fraunhofer ISE), CC BY 4.0. Prijzen: Bundesnetzagentur | SMARD.de, CC BY 4.0.",
+      "pl": "Mindoo Energy pokazuje, skąd pochodzi prąd: ile wyprodukowały słońce, wiatr, węgiel, gaz i inne źródła, jaki był udział OZE i ile kosztował prąd na rynku day-ahead. Dane pochodzą z Energy-Charts instytutu Fraunhofer ISE.\n\n• Produkcja według źródła w ciągu dnia, tygodnia lub miesiąca, w krokach 15-minutowych\n\n• Udział OZE, energia słoneczna i wiatrowa, zużycie i eksport netto w jednym miejscu\n\n• Ceny day-ahead, także ceny na jutro od ok. 13:00\n\n• Niemcy, 19 innych krajów europejskich i UE, od 2015 roku\n\n• Agenci AI sprawdzają miks i ceny przez Haven, na przykład „Ile było wczoraj energii słonecznej?”\n\n• Przykładowa aplikacja open source: github.com/klehmann/mindoodb-app-energy\n\nDane: Energy-Charts.info (Fraunhofer ISE), CC BY 4.0. Ceny: Bundesnetzagentur | SMARD.de, CC BY 4.0."
+    },
+    "descriptionMarkdown": {
+      "en": "**Mindoo Energy** shows where electricity comes from: how much solar, wind, coal, gas and other sources produced, how large the renewable share was and what electricity cost on the day-ahead market. The data comes from Energy-Charts by Fraunhofer ISE.\n\n- Generation by source over the day, a week or a month, in 15-minute steps\n- Renewable share, solar and wind energy, consumption and net exports at a glance\n- Day-ahead prices, including tomorrow's prices from about 1 pm\n- Germany and 19 other European countries plus the EU, back to 2015\n- AI agents can query the mix and prices through Haven, for example \"How much solar power was there yesterday?\"\n- Open source example app: [github.com/klehmann/mindoodb-app-energy](https://github.com/klehmann/mindoodb-app-energy)\n\nData: [Energy-Charts.info](https://www.energy-charts.info) (Fraunhofer ISE), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Prices: Bundesnetzagentur | [SMARD.de](https://www.smard.de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+      "de": "**Mindoo Energy** zeigt, woher der Strom kommt: wie viel Solar, Wind, Kohle, Gas und andere Quellen erzeugt haben, wie hoch der Anteil der Erneuerbaren war und was Strom am Day-Ahead-Markt gekostet hat. Die Daten stammen von Energy-Charts des Fraunhofer ISE.\n\n- Erzeugung nach Quelle über einen Tag, eine Woche oder einen Monat, in 15-Minuten-Schritten\n- Anteil der Erneuerbaren, Solar- und Windstrom, Verbrauch und Nettoexport auf einen Blick\n- Börsenstrompreise, die Preise für morgen ab etwa 13 Uhr\n- Deutschland, 19 weitere europäische Länder und die EU, zurück bis 2015\n- KI-Agenten fragen Strommix und Preise über Haven ab, zum Beispiel „Wie viel Solarstrom gab es gestern?“\n- Open-Source-Beispiel-App: [github.com/klehmann/mindoodb-app-energy](https://github.com/klehmann/mindoodb-app-energy)\n\nDaten: [Energy-Charts.info](https://www.energy-charts.info) (Fraunhofer ISE), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preise: Bundesnetzagentur | [SMARD.de](https://www.smard.de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+      "es": "**Mindoo Energy** muestra de dónde viene la electricidad: cuánto produjeron la solar, la eólica, el carbón, el gas y otras fuentes, qué cuota tuvieron las renovables y cuánto costó la electricidad en el mercado diario. Los datos proceden de Energy-Charts del Fraunhofer ISE.\n\n- Generación por fuente a lo largo de un día, una semana o un mes, en pasos de 15 minutos\n- Cuota de renovables, energía solar y eólica, consumo y exportación neta de un vistazo\n- Precios del mercado diario, incluidos los de mañana a partir de las 13:00 aprox.\n- Alemania, otros 19 países europeos y la UE, desde 2015\n- Los agentes de IA consultan el mix y los precios a través de Haven, por ejemplo «¿Cuánta energía solar hubo ayer?»\n- App de ejemplo de código abierto: [github.com/klehmann/mindoodb-app-energy](https://github.com/klehmann/mindoodb-app-energy)\n\nDatos: [Energy-Charts.info](https://www.energy-charts.info) (Fraunhofer ISE), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Precios: Bundesnetzagentur | [SMARD.de](https://www.smard.de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+      "fr": "**Mindoo Energy** montre d’où vient l’électricité : combien le solaire, l’éolien, le charbon, le gaz et les autres sources ont produit, quelle était la part des renouvelables et ce que l’électricité a coûté sur le marché day-ahead. Les données proviennent d’Energy-Charts du Fraunhofer ISE.\n\n- Production par source sur une journée, une semaine ou un mois, par pas de 15 minutes\n- Part des renouvelables, énergie solaire et éolienne, consommation et export net en un coup d’œil\n- Prix day-ahead, y compris ceux du lendemain à partir de 13 h environ\n- L’Allemagne, 19 autres pays européens et l’UE, depuis 2015\n- Les agents IA interrogent le mix et les prix via Haven, par exemple « Combien d’électricité solaire hier ? »\n- Application d’exemple open source : [github.com/klehmann/mindoodb-app-energy](https://github.com/klehmann/mindoodb-app-energy)\n\nDonnées : [Energy-Charts.info](https://www.energy-charts.info) (Fraunhofer ISE), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Prix : Bundesnetzagentur | [SMARD.de](https://www.smard.de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+      "it": "**Mindoo Energy** mostra da dove viene l’elettricità: quanto hanno prodotto solare, eolico, carbone, gas e altre fonti, quanto è stata la quota di rinnovabili e quanto è costata l’elettricità sul mercato day-ahead. I dati provengono da Energy-Charts del Fraunhofer ISE.\n\n- Produzione per fonte nell’arco di un giorno, una settimana o un mese, a intervalli di 15 minuti\n- Quota di rinnovabili, energia solare ed eolica, consumo ed export netto a colpo d’occhio\n- Prezzi day-ahead, compresi quelli di domani dalle 13 circa\n- La Germania, altri 19 paesi europei e l’UE, dal 2015\n- Gli agenti IA interrogano mix e prezzi tramite Haven, per esempio «Quanta energia solare c’è stata ieri?»\n- App di esempio open source: [github.com/klehmann/mindoodb-app-energy](https://github.com/klehmann/mindoodb-app-energy)\n\nDati: [Energy-Charts.info](https://www.energy-charts.info) (Fraunhofer ISE), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Prezzi: Bundesnetzagentur | [SMARD.de](https://www.smard.de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+      "nb": "**Mindoo Energy** viser hvor strømmen kommer fra: hvor mye sol, vind, kull, gass og andre kilder produserte, hvor stor andelen fornybar var og hva strømmen kostet i day-ahead-markedet. Dataene kommer fra Energy-Charts ved Fraunhofer ISE.\n\n- Produksjon etter kilde over en dag, en uke eller en måned, i 15-minuttersteg\n- Andel fornybar, sol- og vindkraft, forbruk og nettoeksport med ett blikk\n- Day-ahead-priser, også morgendagens priser fra rundt kl. 13\n- Tyskland, 19 andre europeiske land og EU, tilbake til 2015\n- KI-agenter henter strømmiks og priser via Haven, for eksempel «Hvor mye solkraft var det i går?»\n- Eksempelapp med åpen kildekode: [github.com/klehmann/mindoodb-app-energy](https://github.com/klehmann/mindoodb-app-energy)\n\nData: [Energy-Charts.info](https://www.energy-charts.info) (Fraunhofer ISE), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Priser: Bundesnetzagentur | [SMARD.de](https://www.smard.de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+      "nl": "**Mindoo Energy** laat zien waar stroom vandaan komt: hoeveel zon, wind, kolen, gas en andere bronnen opwekten, hoe groot het aandeel hernieuwbaar was en wat stroom kostte op de day-aheadmarkt. De gegevens komen van Energy-Charts van het Fraunhofer ISE.\n\n- Opwekking per bron over een dag, een week of een maand, in stappen van 15 minuten\n- Aandeel hernieuwbaar, zonne- en windstroom, verbruik en netto-export in één oogopslag\n- Day-aheadprijzen, ook die van morgen vanaf ongeveer 13 uur\n- Duitsland, 19 andere Europese landen en de EU, terug tot 2015\n- AI-agents vragen mix en prijzen op via Haven, bijvoorbeeld 'Hoeveel zonnestroom was er gisteren?'\n- Opensource-voorbeeldapp: [github.com/klehmann/mindoodb-app-energy](https://github.com/klehmann/mindoodb-app-energy)\n\nGegevens: [Energy-Charts.info](https://www.energy-charts.info) (Fraunhofer ISE), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Prijzen: Bundesnetzagentur | [SMARD.de](https://www.smard.de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
+      "pl": "**Mindoo Energy** pokazuje, skąd pochodzi prąd: ile wyprodukowały słońce, wiatr, węgiel, gaz i inne źródła, jaki był udział OZE i ile kosztował prąd na rynku day-ahead. Dane pochodzą z Energy-Charts instytutu Fraunhofer ISE.\n\n- Produkcja według źródła w ciągu dnia, tygodnia lub miesiąca, w krokach 15-minutowych\n- Udział OZE, energia słoneczna i wiatrowa, zużycie i eksport netto w jednym miejscu\n- Ceny day-ahead, także ceny na jutro od ok. 13:00\n- Niemcy, 19 innych krajów europejskich i UE, od 2015 roku\n- Agenci AI sprawdzają miks i ceny przez Haven, na przykład „Ile było wczoraj energii słonecznej?”\n- Przykładowa aplikacja open source: [github.com/klehmann/mindoodb-app-energy](https://github.com/klehmann/mindoodb-app-energy)\n\nDane: [Energy-Charts.info](https://www.energy-charts.info) (Fraunhofer ISE), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ceny: Bundesnetzagentur | [SMARD.de](https://www.smard.de), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
+    },
+    "icon": "listing/icon.webp",
+    "screenshots": [
+      {
+        "file": "listing/01-desktop.webp",
+        "caption": {
+          "en": "Generation by source, renewable share and day-ahead prices for the chosen country and period.",
+          "de": "Erzeugung nach Quelle, Anteil der Erneuerbaren und Börsenstrompreise für Land und Zeitraum.",
+          "es": "Generación por fuente, cuota de renovables y precios del mercado diario para el país y el periodo elegidos.",
+          "fr": "Production par source, part des renouvelables et prix day-ahead pour le pays et la période choisis.",
+          "it": "Produzione per fonte, quota di rinnovabili e prezzi day-ahead per il paese e il periodo scelti.",
+          "nb": "Produksjon etter kilde, andel fornybar og day-ahead-priser for valgt land og periode.",
+          "nl": "Opwekking per bron, aandeel hernieuwbaar en day-aheadprijzen voor het gekozen land en de periode.",
+          "pl": "Produkcja według źródła, udział OZE i ceny day-ahead dla wybranego kraju i okresu."
+        }
+      },
+      {
+        "file": "listing/02-phone.webp",
+        "caption": {
+          "en": "On a phone the same view stacks into one column.",
+          "de": "Auf dem Handy steht dieselbe Ansicht in einer Spalte.",
+          "es": "En el móvil, la misma vista se apila en una columna.",
+          "fr": "Sur un téléphone, la même vue s’empile sur une colonne.",
+          "it": "Sul telefono la stessa vista si dispone in una colonna.",
+          "nb": "På mobilen stables den samme visningen i én kolonne.",
+          "nl": "Op een telefoon staat dezelfde weergave in één kolom.",
+          "pl": "Na telefonie ten sam widok układa się w jedną kolumnę."
+        }
+      }
+    ],
+    "publisher": {
+      "name": "Mindoo GmbH"
+    }
+  }
+}
