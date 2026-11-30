@@ -66,6 +66,12 @@ export default {
     updated: "Data fra {time}",
     empty: "Det finnes ingen data for denne perioden ennå.",
   },
+  drag: {
+    label: "Dra til en app",
+    hint: "Dra denne tabellen til TeamGrid eller en annen app som tar imot tabeller",
+    day: "Dag",
+    share: "Andel (%)",
+  },
   footer: {
     data: "Data",
     prices: "Priser",

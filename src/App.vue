@@ -3,7 +3,7 @@ import DatePicker from "primevue/datepicker";
 import Select from "primevue/select";
 import SelectButton from "primevue/selectbutton";
 import { usePrimeVue } from "primevue/config";
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, provide, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { primeLocale } from "@/app/primeLocale";
@@ -12,8 +12,10 @@ import EnergyBars from "@/components/EnergyBars.vue";
 import KpiTiles from "@/components/KpiTiles.vue";
 import MixChart from "@/components/MixChart.vue";
 import PriceChart from "@/components/PriceChart.vue";
+import { TABLE_DRAG } from "@/components/tableDrag";
 import { formatDateTime, formatRange } from "@/domain/format";
-import { pricePoints, type SeriesRow } from "@/domain/mix";
+import { pricePoints, SOURCE_GROUPS, type SeriesRow, type SourceGroupId } from "@/domain/mix";
+import type { TableLabels } from "@/domain/tables";
 import { EARLIEST_DATE, MAX_DAYS } from "@/domain/period";
 import { addDays, localDate, REGIONS } from "@/domain/regions";
 import { messages } from "@/i18n";
@@ -80,6 +82,23 @@ const asOf = computed(() =>
   app.power.value?.fetchedAt ? formatDateTime(app.power.value.fetchedAt, app.intlLocale.value, timeZone.value) : null,
 );
 const periodLabel = computed(() => formatRange(app.range.value.start, app.range.value.end, app.intlLocale.value));
+
+// Tables can be dragged into TeamGrid and other apps (Haven's host drag, mindoo.table@1).
+const countryName = computed(() => countryOptions.value.find((option) => option.value === app.country.value)?.label ?? app.country.value);
+const tableLabels = computed<TableLabels>(() => ({
+  time: t("charts.time"),
+  date: t("drag.day"),
+  load: t("charts.load"),
+  source: t("charts.source"),
+  share: t("drag.share"),
+  title: `${t("app.title")} · ${countryName.value} · ${periodLabel.value}`,
+  sources: Object.fromEntries(SOURCE_GROUPS.map((group) => [group.id, t(`sources.${group.id}`)])) as Record<SourceGroupId, string>,
+}));
+provide(TABLE_DRAG, {
+  available: computed(() => typeof app.session.value?.drag?.bindSource === "function"),
+  labels: tableLabels,
+  bind: (element, offers) => app.session.value?.drag?.bindSource(element, { offers }) ?? (() => undefined),
+});
 </script>
 
 <template>

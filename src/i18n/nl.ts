@@ -66,6 +66,12 @@ export default {
     updated: "Gegevens van {time}",
     empty: "Er zijn nog geen gegevens voor deze periode.",
   },
+  drag: {
+    label: "Naar een app slepen",
+    hint: "Sleep deze tabel naar TeamGrid of een andere app die tabellen accepteert",
+    day: "Dag",
+    share: "Aandeel (%)",
+  },
   footer: {
     data: "Gegevens",
     prices: "Prijzen",

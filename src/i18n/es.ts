@@ -66,6 +66,12 @@ export default {
     updated: "Datos de las {time}",
     empty: "Todavía no hay datos para este periodo.",
   },
+  drag: {
+    label: "Arrastrar a una app",
+    hint: "Arrastra esta tabla a TeamGrid u otra app que acepte tablas",
+    day: "Día",
+    share: "Cuota (%)",
+  },
   footer: {
     data: "Datos",
     prices: "Precios",

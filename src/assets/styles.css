@@ -238,6 +238,19 @@ button,
   border-radius: var(--radius);
 }
 
+.card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* A table that can be dragged into another app. */
+.data-table-wrap--drag {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
