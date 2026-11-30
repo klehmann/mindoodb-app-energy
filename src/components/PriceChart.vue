@@ -9,7 +9,11 @@ import { useI18n } from "vue-i18n";
 import { formatDay, formatNumber, formatTime } from "@/domain/format";
 import { bucketRows, centsPerKwh, type PricePoint } from "@/domain/mix";
 
+import { priceTable } from "@/domain/tables";
+
 import { niceTicks, timeTicks, useElementWidth } from "./chartScale";
+import DragGrip from "./DragGrip.vue";
+import { useTableDrag } from "./tableDrag";
 
 const props = defineProps<{
   points: PricePoint[];
@@ -26,6 +30,10 @@ const height = 200;
 const margin = { top: 12, right: 12, bottom: 26, left: 44 };
 const showTable = ref(false);
 const hover = ref<number | null>(null);
+const grip = ref<InstanceType<typeof DragGrip> | null>(null);
+const gripElement = computed(() => grip.value?.element ?? null);
+const tableWrap = ref<HTMLElement | null>(null);
+const drag = useTableDrag([gripElement, tableWrap], (labels) => (props.points.length ? priceTable(props.points, labels) : null));
 
 const series = computed(() => {
   const spanDays = props.points.length
@@ -111,9 +119,12 @@ const tableRows = computed(() =>
         <h2 id="price-title" class="card__title">{{ t("charts.priceTitle") }}</h2>
         <p class="card__hint">{{ t("charts.priceHint") }}</p>
       </div>
-      <button v-if="points.length" type="button" class="link-btn" :aria-expanded="showTable" @click="showTable = !showTable">
-        {{ showTable ? t("charts.hideTable") : t("charts.showTable") }}
-      </button>
+      <div v-if="points.length" class="card__actions">
+        <DragGrip v-if="drag.available?.value" ref="grip" />
+        <button type="button" class="link-btn" :aria-expanded="showTable" @click="showTable = !showTable">
+          {{ showTable ? t("charts.hideTable") : t("charts.showTable") }}
+        </button>
+      </div>
     </div>
 
     <p v-if="!points.length" class="card__hint">{{ t("status.empty") }}</p>
@@ -168,7 +179,7 @@ const tableRows = computed(() =>
       </div>
     </div>
 
-    <div v-if="showTable" class="data-table-wrap">
+    <div v-if="showTable" ref="tableWrap" class="data-table-wrap" :class="{ 'data-table-wrap--drag': drag.available?.value }">
       <table class="data-table">
         <thead>
           <tr>

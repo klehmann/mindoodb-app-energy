@@ -10,7 +10,11 @@ import { useI18n } from "vue-i18n";
 import { formatDay, formatNumber, formatTime } from "@/domain/format";
 import { bucketRows, groupPower, SOURCE_GROUPS, type SeriesRow } from "@/domain/mix";
 
+import { mixTable } from "@/domain/tables";
+
 import { niceTicks, useElementWidth } from "./chartScale";
+import DragGrip from "./DragGrip.vue";
+import { useTableDrag } from "./tableDrag";
 
 const props = defineProps<{
   rows: SeriesRow[];
@@ -28,6 +32,9 @@ const height = 280;
 const margin = { top: 12, right: 12, bottom: 26, left: 44 };
 const showTable = ref(false);
 const hover = ref<number | null>(null);
+const grip = ref<InstanceType<typeof DragGrip> | null>(null);
+const gripElement = computed(() => grip.value?.element ?? null);
+const tableWrap = ref<HTMLElement | null>(null);
 
 /** Native steps for up to two days, hourly averages beyond. */
 const points = computed(() => {
@@ -141,6 +148,8 @@ const tooltipStyle = computed(() => {
 
 const gw = (value: number) => formatNumber(value, props.locale, 1);
 
+const drag = useTableDrag([gripElement, tableWrap], (labels) => (props.rows.length ? mixTable(props.rows, groups.value, labels) : null));
+
 /** Hourly rows for the table (daily beyond a week), so it stays readable. */
 const tableRows = computed(() => {
   const spanDays = props.rows.length ? (Date.parse(props.rows.at(-1)!.timestamp) - Date.parse(props.rows[0]!.timestamp)) / 86_400_000 : 0;
@@ -159,9 +168,12 @@ const tableRows = computed(() => {
         <h2 id="mix-title" class="card__title">{{ t("charts.mixTitle") }}</h2>
         <p class="card__hint">{{ t("charts.mixHint") }}</p>
       </div>
-      <button type="button" class="link-btn" :aria-expanded="showTable" @click="showTable = !showTable">
-        {{ showTable ? t("charts.hideTable") : t("charts.showTable") }}
-      </button>
+      <div class="card__actions">
+        <DragGrip v-if="drag.available?.value && rows.length" ref="grip" />
+        <button type="button" class="link-btn" :aria-expanded="showTable" @click="showTable = !showTable">
+          {{ showTable ? t("charts.hideTable") : t("charts.showTable") }}
+        </button>
+      </div>
     </div>
 
     <div ref="host" class="chart-host">
@@ -230,7 +242,7 @@ const tableRows = computed(() => {
       <li class="legend__item"><span class="legend__line" />{{ t("charts.load") }}</li>
     </ul>
 
-    <div v-if="showTable" class="data-table-wrap">
+    <div v-if="showTable" ref="tableWrap" class="data-table-wrap" :class="{ 'data-table-wrap--drag': drag.available?.value }">
       <table class="data-table">
         <thead>
           <tr>

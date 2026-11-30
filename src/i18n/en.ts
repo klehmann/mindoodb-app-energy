@@ -64,6 +64,12 @@ const en = {
     updated: "Data from {time}",
     empty: "There is no data for this period yet.",
   },
+  drag: {
+    label: "Drag into an app",
+    hint: "Drag this table into TeamGrid or another app that takes tables",
+    day: "Day",
+    share: "Share (%)",
+  },
   footer: {
     data: "Data",
     prices: "Prices",

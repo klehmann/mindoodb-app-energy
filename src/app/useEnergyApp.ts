@@ -213,6 +213,7 @@ export function useEnergyApp() {
 
   return {
     connect,
+    session,
     country,
     error,
     includesToday,

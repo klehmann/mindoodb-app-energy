@@ -66,6 +66,12 @@ export default {
     updated: "Stand {time}",
     empty: "Für diesen Zeitraum gibt es noch keine Daten.",
   },
+  drag: {
+    label: "In App ziehen",
+    hint: "Zieh diese Tabelle in TeamGrid oder eine andere App, die Tabellen annimmt",
+    day: "Tag",
+    share: "Anteil (%)",
+  },
   footer: {
     data: "Daten",
     prices: "Preise",

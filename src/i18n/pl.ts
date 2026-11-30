@@ -66,6 +66,12 @@ export default {
     updated: "Dane z {time}",
     empty: "Dla tego okresu nie ma jeszcze danych.",
   },
+  drag: {
+    label: "Przeciągnij do aplikacji",
+    hint: "Przeciągnij tę tabelę do TeamGrid lub innej aplikacji, która przyjmuje tabele",
+    day: "Dzień",
+    share: "Udział (%)",
+  },
   footer: {
     data: "Dane",
     prices: "Ceny",

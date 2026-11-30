@@ -33,6 +33,11 @@ Both apps have no database. They show how a Haven app works with live data from 
 - **Day-ahead price**: a step chart in €/MWh. When the period ends today, tomorrow's
   prices are added as soon as they are published (around 1 pm CET).
 - **Energy by source**: GWh and share per source in the period.
+- **Tables into other apps**: generation, prices and energy by source can be dragged into
+  [TeamGrid](https://github.com/klehmann/mindoodb-app-teamgrid) or any other app that takes
+  tables. Use the "Drag into an app" handle or the open table view. This goes through Haven's
+  host drag in the shared format `mindoo.table@1` (typed JSON, tab-separated text and
+  Markdown): times as local `YYYY-MM-DD HH:mm`, days as dates, values as numbers.
 - **Countries and periods**: 20 countries plus the EU, with today, yesterday, 7 days,
   30 days or any range of up to 31 days back to 2015.
 
@@ -196,7 +201,8 @@ src/
   services/energyApi.ts       client for the proxy (absolute publicUrl inside Haven)
   features/agent/             WebMCP tools
   app/useEnergyApp.ts         Haven session, view state, loading, agent context
-  components/                 KPI tiles, SVG charts (stacked area, price steps, bars)
+  domain/tables.ts            the tables as mindoo.table@1 for dragging into other apps
+  components/                 KPI tiles, SVG charts (stacked area, price steps, bars), drag handle
   i18n/                       en, de, es, fr, it, nb, nl, pl
 public/
   haven-app.json              app definition, store listing, agent profile

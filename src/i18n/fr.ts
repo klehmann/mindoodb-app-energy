@@ -66,6 +66,12 @@ export default {
     updated: "Données de {time}",
     empty: "Pas encore de données pour cette période.",
   },
+  drag: {
+    label: "Glisser vers une app",
+    hint: "Faites glisser ce tableau dans TeamGrid ou une autre app qui accepte les tableaux",
+    day: "Jour",
+    share: "Part (%)",
+  },
   footer: {
     data: "Données",
     prices: "Prix",

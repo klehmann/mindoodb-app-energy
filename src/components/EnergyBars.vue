@@ -1,13 +1,21 @@
 <script setup lang="ts">
 /** Energy per source in the period as horizontal bars, largest first, each labelled. */
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { formatEnergy, formatPercent } from "@/domain/format";
 import type { MixSummary } from "@/domain/mix";
+import { energyTable } from "@/domain/tables";
+
+import DragGrip from "./DragGrip.vue";
+import { useTableDrag } from "./tableDrag";
 
 const props = defineProps<{ summary: MixSummary; locale: string }>();
 const { t } = useI18n();
+const grip = ref<InstanceType<typeof DragGrip> | null>(null);
+const gripElement = computed(() => grip.value?.element ?? null);
+const list = ref<HTMLElement | null>(null);
+const drag = useTableDrag([gripElement, list], (labels) => energyTable(props.summary, labels));
 
 const bars = computed(() => {
   const groups = props.summary.groups.filter((group) => group.energyGWh > 0).sort((a, b) => b.energyGWh - a.energyGWh);
@@ -23,8 +31,9 @@ const bars = computed(() => {
         <h2 id="energy-title" class="card__title">{{ t("charts.energyTitle") }}</h2>
         <p class="card__hint">{{ t("charts.energyHint") }}</p>
       </div>
+      <DragGrip v-if="drag.available?.value" ref="grip" />
     </div>
-    <ul class="bars">
+    <ul ref="list" class="bars" :class="{ 'bars--drag': drag.available?.value }">
       <li v-for="bar in bars" :key="bar.id" class="bar">
         <span class="bar__label">{{ t(`sources.${bar.id}`) }}</span>
         <span class="bar__track">
@@ -44,6 +53,9 @@ const bars = computed(() => {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.bars--drag {
+  cursor: grab;
 }
 .bar {
   display: grid;
