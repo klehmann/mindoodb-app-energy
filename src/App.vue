@@ -12,6 +12,7 @@ import EnergyBars from "@/components/EnergyBars.vue";
 import KpiTiles from "@/components/KpiTiles.vue";
 import MixChart from "@/components/MixChart.vue";
 import PriceChart from "@/components/PriceChart.vue";
+import { guardSelectionWhileDragging } from "@/components/selectionGuard";
 import { TABLE_DRAG } from "@/components/tableDrag";
 import { formatDateTime, formatRange } from "@/domain/format";
 import { pricePoints, SOURCE_GROUPS, type SeriesRow, type SourceGroupId } from "@/domain/mix";
@@ -97,7 +98,14 @@ const tableLabels = computed<TableLabels>(() => ({
 provide(TABLE_DRAG, {
   available: computed(() => typeof app.session.value?.drag?.bindSource === "function"),
   labels: tableLabels,
-  bind: (element, offers) => app.session.value?.drag?.bindSource(element, { offers }) ?? (() => undefined),
+  bind: (element, offers) => {
+    const unbindDrag = app.session.value?.drag?.bindSource(element, { offers }) ?? (() => undefined);
+    const unguard = guardSelectionWhileDragging(element);
+    return () => {
+      unbindDrag();
+      unguard();
+    };
+  },
 });
 </script>
 

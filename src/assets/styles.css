@@ -244,6 +244,21 @@ button,
   gap: 0.75rem;
 }
 
+/* While a table is dragged into another app nothing on the page is selectable (selectionGuard.ts). */
+:root.table-dragging,
+:root.table-dragging * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Charts are pictures with a hover readout, not text: a press or drag on them selects nothing. */
+.chart-host,
+.legend,
+.bars {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* A table that can be dragged into another app. */
 .data-table-wrap--drag {
   cursor: grab;
